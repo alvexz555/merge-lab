@@ -1,21 +1,39 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909"><meta name="description" content="MERGE LAB. Combine peças e descubra novas formas.">
-<title>MERGE LAB | A.RISE</title><link rel="stylesheet" href="css/styles.css"></head>
-<body><div class="ambient"></div><div class="app-shell">
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-copy"><strong>MERGE<span>LAB</span></strong><small>A.RISE EXPERIMENTS</small></span></a>
-<div class="top-actions"><div class="record-chip"><span class="chip-label">RECORDE</span><strong id="bestScore">00000</strong></div><button class="icon-button" id="soundToggle" aria-label="Alternar som">♫</button><button class="icon-button" id="helpButton" aria-label="Como jogar">?</button></div></header>
-<main class="game-layout"><section class="intro-row"><div><p class="eyebrow"><span class="live-dot"></span> EXPERIMENTO 001 / MERGE SYSTEM</p><h1>Combine. <em>Evolua.</em></h1><p class="intro-copy">Duas peças iguais. Uma nova forma. Até onde sua sequência chega?</p></div><div class="run-status"><span>SESSÃO</span><strong id="runState">PRONTA</strong></div></section>
-<section class="game-column"><div class="stats-row"><div class="stat-card score-card"><span>PONTUAÇÃO</span><strong id="score">0</strong><small id="comboLabel">COMECE UMA FUSÃO</small></div><div class="stat-card"><span>FUSÕES</span><strong id="mergeCount">0</strong></div><div class="stat-card"><span>NÍVEL MÁXIMO</span><strong id="maxLevel">01</strong></div></div>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="MERGE LAB. Combine peças, descubra novas formas e evolua.">
+<title>MERGE LAB 0.2.0 | A.RISE</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="app-shell">
+<header class="topbar">
+<a class="brand" href="#" aria-label="MERGE LAB início"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-copy"><strong>MERGE<span>LAB</span></strong><small>A.RISE EXPERIMENTS</small></span></a>
+<div class="top-actions"><div class="record-chip"><span class="chip-label">RECORDE</span><strong id="bestScore">00000</strong></div><button class="icon-button" id="soundToggle" type="button" aria-label="Alternar som" aria-pressed="true">♫</button><button class="icon-button" id="helpButton" type="button" aria-label="Como jogar">?</button></div>
+</header>
+<main class="game-layout">
+<section class="intro-row"><div><p class="eyebrow"><span class="live-dot"></span> EXPERIMENTO 001 / MERGE SYSTEM</p><h1>Combine. <em>Evolua.</em></h1><p class="intro-copy">Cada fusão revela uma nova forma. Até onde sua evolução chega?</p></div><div class="run-status"><span>SESSÃO</span><strong id="runState">PRONTA</strong></div></section>
+<section class="game-column" aria-label="Área do jogo">
+<div class="stats-row"><div class="stat-card score-card"><span>PONTUAÇÃO</span><strong id="score">0</strong><small id="comboLabel">COMECE UMA FUSÃO</small></div><div class="stat-card"><span>FUSÕES</span><strong id="mergeCount">0</strong></div><div class="stat-card"><span>NÍVEL MÁXIMO</span><strong id="maxLevel">01</strong></div></div>
 <div class="play-area"><div class="board-heading"><div><span class="section-kicker">CAMPO DE TESTE</span><strong>GRADE DE FUSÃO</strong></div><span class="board-size">5 × 5</span></div>
-<div class="board-frame"><div class="board" id="gameBoard" role="grid" aria-label="Tabuleiro de fusão"></div><div class="board-overlay" id="boardOverlay" hidden><div class="overlay-card"><span class="overlay-symbol">×</span><p class="eyebrow">FIM DE EXPERIMENTO</p><h2>Campo completo.</h2><p>Sem espaços e sem fusões possíveis. Seu resultado ficou salvo.</p><button class="primary-button" id="restartOverlay">TENTAR NOVAMENTE <span>↗</span></button></div></div></div>
+<div class="board-frame"><div class="board" id="gameBoard" role="grid" aria-label="Tabuleiro de fusão"></div><div class="board-overlay" id="boardOverlay" hidden><div class="overlay-card"><span class="overlay-symbol">×</span><p class="eyebrow">FIM DE EXPERIMENTO</p><h2>Campo completo.</h2><p>Sem espaços e sem fusões possíveis. Seu resultado ficou salvo.</p><button class="primary-button" id="restartOverlay" type="button">TENTAR NOVAMENTE <span>↗</span></button></div></div></div>
 <div class="piece-dock"><div class="next-piece"><span class="section-kicker">PEÇA ATUAL</span><div class="piece-preview" id="currentPiece"></div><strong id="currentPieceName">QUADRADO AZUL</strong></div><div class="next-piece secondary-piece"><span class="section-kicker">NA SEQUÊNCIA</span><div class="piece-preview small-preview" id="nextPiece"></div><strong id="nextPieceName">QUADRADO AZUL</strong></div><div class="dock-tip"><span class="tip-icon">↳</span><span>Toque em uma célula vazia para posicionar a peça.</span></div></div>
-<div class="game-actions"><button class="secondary-button" id="restartButton">↻ REINICIAR</button><button class="primary-button" id="newGameButton">NOVA PARTIDA <span>↗</span></button></div></div></section>
-<aside class="side-column"><section class="panel evolution-panel"><div class="panel-heading"><div><span class="section-kicker">ÁRVORE DE EVOLUÇÃO</span><h2>Peças do laboratório</h2></div><span class="panel-index">01—05</span></div><div class="evolution-list" id="evolutionList"></div><p class="panel-footnote">Fusões exigem duas peças do mesmo nível em células vizinhas.</p></section>
-<section class="panel objective-panel"><span class="section-kicker">OBJETIVO DA SESSÃO</span><h2>Alcance o <em>ORBE.</em></h2><p>Faça fusões em sequência, aumente seu multiplicador e descubra até onde a cadeia consegue evoluir.</p><div class="objective-progress"><div class="progress-track"><span id="objectiveProgress"></span></div><div><span id="objectiveText">0 / 4 fusões</span><span>MARCO 01</span></div></div></section>
-<section class="panel lab-note"><div class="note-icon">✳</div><div><span class="section-kicker">NOTA DO LAB</span><p id="labMessage">Toda grande evolução começa com uma pequena peça.</p></div></section></aside></main>
-<footer class="footer"><span>MERGE LAB <b>·</b> PROTÓTIPO 0.1.0</span><span>UM EXPERIMENTO <b>A.RISE</b></span><span id="saveStatus">PROGRESSO LOCAL</span></footer></div>
-<dialog class="modal" id="helpDialog"><div class="modal-content"><button class="modal-close" id="closeHelp" aria-label="Fechar">×</button><span class="section-kicker">PROTOCOLO DE TESTE</span><h2>Como jogar</h2><ol><li>Toque em uma célula vazia para colocar a peça atual.</li><li>Ao encostar em uma ou mais peças do mesmo nível, elas se fundem.</li><li>Uma fusão cria uma peça do próximo nível. Fusões em cadeia aumentam seu combo.</li><li>O campo termina quando não há espaços livres nem fusões possíveis.</li></ol><p class="modal-note">Dica: planeje onde posicionar cada peça. O espaço do tabuleiro é seu recurso mais importante.</p><button class="primary-button" id="startFromHelp">ENTENDI <span>↗</span></button></div></dialog>
+<div class="game-actions"><button class="secondary-button" id="restartButton" type="button">↻ REINICIAR</button><button class="primary-button" id="newGameButton" type="button">NOVA PARTIDA <span>↗</span></button></div>
+</div></section>
+<aside class="side-column">
+<section class="panel evolution-panel"><div class="panel-heading"><div><span class="section-kicker">ÁRVORE DE EVOLUÇÃO</span><h2>Peças do laboratório</h2></div><span class="panel-index">01—05</span></div><div class="evolution-list" id="evolutionList"></div><p class="panel-footnote">Descubra cada forma fundindo peças iguais em células vizinhas.</p></section>
+<section class="panel objective-panel"><span class="section-kicker">OBJETIVO DA SESSÃO</span><h2>Alcance o <em>ORBE.</em></h2><p>Planeje cada movimento, abra espaço e descubra novas etapas da evolução.</p><div class="objective-progress"><div class="progress-track"><span id="objectiveProgress"></span></div><div><span id="objectiveText">0 / 4 fusões</span><span>MARCO 01</span></div></div></section>
+<section class="panel lab-note"><div class="note-icon">✳</div><div><span class="section-kicker">NOTA DO LAB</span><p id="labMessage">Toda grande evolução começa com uma pequena peça.</p></div></section>
+</aside>
+</main>
+<footer class="footer"><span>MERGE LAB <b>·</b> VERSÃO 0.2.0</span><span>UM EXPERIMENTO <b>A.RISE</b></span><span id="saveStatus">RECORDE LOCAL</span></footer>
+</div>
+<dialog class="modal" id="helpDialog"><div class="modal-content"><button class="modal-close" id="closeHelp" type="button" aria-label="Fechar">×</button><span class="section-kicker">PROTOCOLO DE TESTE</span><h2>Como jogar</h2><ol><li>Toque em uma célula vazia para colocar a peça atual.</li><li>Ao encostar em peças do mesmo nível, elas se fundem.</li><li>Uma fusão cria a próxima forma. Fusões em cadeia aumentam sua pontuação.</li><li>Descubra os cinco níveis na árvore de evolução.</li><li>O campo termina quando não há espaços livres nem fusões possíveis.</li></ol><p class="modal-note">Dica: planeje onde posicionar cada peça. O espaço do tabuleiro é seu recurso mais importante.</p><button class="primary-button" id="startFromHelp" type="button">ENTENDI <span>↗</span></button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/config.js"></script><script src="js/storage.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script><script src="js/ui.js"></script></body></html>
+<script src="js/config.js"></script><script src="js/storage.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script><script src="js/ui.js"></script>
+</body>
+</html>

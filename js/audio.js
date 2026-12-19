@@ -1,5 +1,15 @@
 window.MergeLabAudio = (() => {
- let context=null, enabled=window.MergeLabStorage.get().sound;
- function tone(freq,duration,type,volume){if(!enabled)return;try{context=context||new(window.AudioContext||window.webkitAudioContext)();const o=context.createOscillator(),g=context.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,context.currentTime);g.gain.setValueAtTime(volume||.03,context.currentTime);g.gain.exponentialRampToValueAtTime(.001,context.currentTime+duration);o.connect(g);g.connect(context.destination);o.start();o.stop(context.currentTime+duration)}catch(_){}}
- return {setEnabled(v){enabled=Boolean(v);window.MergeLabStorage.setSound(enabled)},isEnabled(){return enabled},place(){tone(240,.055,'sine',.018)},merge(level){tone(300+level*115,.17,'triangle',.045);setTimeout(()=>tone(480+level*130,.12,'sine',.025),65)},combo(){tone(720,.11,'sine',.025)},boss(){tone(180,.35,'sawtooth',.035)}};
+ let context=null,enabled=window.MergeLabStorage.get().sound;
+ function audio(){if(!enabled)return null;try{context=context||new(window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')context.resume();return context}catch(_){return null}}
+ function tone(freq,duration,type,volume,delay=0){
+  const ctx=audio();if(!ctx)return;try{const start=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,start);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume||.025,start+.012);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration+.02)}catch(_){}
+ }
+ function chord(notes,duration,type,volume,spacing=.035){notes.forEach((n,i)=>tone(n,duration,type,volume,i*spacing))}
+ return {
+  setEnabled(v){enabled=Boolean(v);window.MergeLabStorage.setSound(enabled)},isEnabled(){return enabled},
+  place(){tone(210,.07,'sine',.014)},
+  merge(level){const base=260+level*105;chord([base,base*1.25,base*1.5],.19,'triangle',.026,.045)},
+  combo(){chord([620,780,980],.2,'sine',.022,.055)},
+  boss(){chord([110,165,220,330],.48,'sawtooth',.025,.075)}
+ };
 })();
