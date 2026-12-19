@@ -1,5 +1,5 @@
 (() => {
- const $=id=>document.getElementById(id),CFG=window.MERGE_LAB_CONFIG,boardEl=$('gameBoard'),toastEl=$('toast');let toastTimer,previousBoard=null,previousMax=1;
+ const $=id=>document.getElementById(id),CFG=window.MERGE_LAB_CONFIG,boardEl=$('gameBoard'),toastEl=$('toast');let toastTimer,previousBoard=null;
  function pieceMarkup(level){return '<span class="piece-shape shape-'+CFG.pieces[level-1].shape+'" aria-hidden="true"></span>'}
  function toast(message){toastEl.textContent=message;toastEl.classList.remove('visible');void toastEl.offsetWidth;toastEl.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('visible'),1900)}
  function renderEvolution(s){
@@ -33,8 +33,7 @@
   $('objectiveProgress').style.width=Math.min(100,s.merges/4*100)+'%';$('objectiveText').textContent=Math.min(s.merges,4)+' / 4 fusões';$('boardOverlay').hidden=!s.over;
   $('saveStatus').textContent='RECORDE LOCAL · SALVO';
   $('labMessage').textContent=s.maxLevel>=5?'O Boss foi descoberto. O experimento atingiu seu ápice.':s.maxLevel>=4?'O Orbe foi revelado. A próxima forma ainda é desconhecida.':s.combo>=2?'Reação em cadeia detectada. A evolução acelera.':'Toda grande evolução começa com uma pequena peça.';
-  if(s.maxLevel>previousMax&&previousBoard!==null)toast('FORMA DESBLOQUEADA · '+CFG.pieces[s.maxLevel-1].name);
-  previousMax=s.maxLevel;previousBoard=s.board.slice();
+  previousBoard=s.board.slice();
  }
  function restart(){window.MergeLabGame.startNew();toast('NOVO EXPERIMENTO INICIADO')}
  window.MergeLabGame.subscribe(render);$('bestScore').textContent=window.MergeLabStorage.get().bestScore.toLocaleString('pt-BR');
