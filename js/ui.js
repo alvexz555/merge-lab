@@ -25,7 +25,7 @@
  }
  function render(s){
   renderBoard(s);$('score').textContent=s.score.toLocaleString('pt-BR');$('bestScore').textContent=Math.max(s.bestScore,s.score).toLocaleString('pt-BR');$('mergeCount').textContent=s.merges;$('maxLevel').textContent=String(s.maxLevel).padStart(2,'0');
-  $('movesLeft').textContent=s.movesLeft;$('emergencyStat').classList.toggle('active',s.emergencyMode);
+  $('movesLeft').textContent=s.movesLeft;$('emergencyStat').hidden=!s.emergencyMode;$('emergencyStat').classList.toggle('active',s.emergencyMode);$('statsRow').classList.toggle('emergency-mode',s.emergencyMode);
   $('comboLabel').textContent=s.combo>1?'COMBO ×'+s.combo:s.merges?'SEQUÊNCIA EM CONSTRUÇÃO':'COMECE UMA FUSÃO';
   $('currentPiece').innerHTML=pieceMarkup(s.current);$('currentPieceName').textContent=CFG.pieces[s.current-1].name;$('nextPiece').innerHTML=pieceMarkup(s.next);$('nextPieceName').textContent=CFG.pieces[s.next-1].name;
   $('runState').textContent=s.over?'FINALIZADA':s.emergencyMode?'MODO EMERGÊNCIA':s.runStarted?'EM ANDAMENTO':'PRONTA';$('runState').style.color=s.over?'#ef555b':s.emergencyMode?'#ffb45f':'#8ee3b0';
