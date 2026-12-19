@@ -1,0 +1,5 @@
+window.MergeLabAudio = (() => {
+ let context=null, enabled=window.MergeLabStorage.get().sound;
+ function tone(freq,duration,type,volume){if(!enabled)return;try{context=context||new(window.AudioContext||window.webkitAudioContext)();const o=context.createOscillator(),g=context.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,context.currentTime);g.gain.setValueAtTime(volume||.03,context.currentTime);g.gain.exponentialRampToValueAtTime(.001,context.currentTime+duration);o.connect(g);g.connect(context.destination);o.start();o.stop(context.currentTime+duration)}catch(_){}}
+ return {setEnabled(v){enabled=Boolean(v);window.MergeLabStorage.setSound(enabled)},isEnabled(){return enabled},place(){tone(240,.055,'sine',.018)},merge(level){tone(300+level*115,.17,'triangle',.045);setTimeout(()=>tone(480+level*130,.12,'sine',.025),65)},combo(){tone(720,.11,'sine',.025)},boss(){tone(180,.35,'sawtooth',.035)}};
+})();
